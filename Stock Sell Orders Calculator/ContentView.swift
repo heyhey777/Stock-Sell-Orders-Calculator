@@ -7,6 +7,7 @@ struct ContentView: View {
     @EnvironmentObject var store: Store
     @State private var showingEditView = false
     @State private var showingStrategySettingsView = false
+    @State private var showingFibonacciView = false
     @State private var showingPurchaseView = false
     
     init(strategySettingsManager: StrategySettingsManager) {
@@ -45,6 +46,9 @@ struct ContentView: View {
         }
         .sheet(isPresented: $showingStrategySettingsView) {
             StrategySettingsView(settingsManager: strategySettingsManager)
+        }
+        .sheet(isPresented: $showingFibonacciView) {
+            FibonacciView(stock: stock, settingsManager: strategySettingsManager)
         }
         .sheet(isPresented: $showingPurchaseView) {
             PurchaseView()
@@ -130,6 +134,7 @@ struct ContentView: View {
     private var priceTargetsArea: some View {
         VStack(spacing: 15) {
             priceTargetsPanel
+            fibonacciPanel
             
             VStack(spacing: 10) {
                 sectionHeader(title: "Profit Taking")
@@ -169,6 +174,27 @@ struct ContentView: View {
         )
         .onTapGesture {
             showingStrategySettingsView = true
+        }
+    }
+    
+    private var fibonacciPanel: some View {
+        HStack {
+            Image(systemName: "chart.line.uptrend.xyaxis")
+                .foregroundColor(.accentColor)
+            
+            Text("Fibonacci levels")
+                .font(.body)
+                .foregroundColor(.primary)
+            
+            Spacer()
+        }
+        .background(
+            RoundedRectangle(cornerRadius: 12)
+                .fill(Color.customRectangleFill)
+                .frame(maxWidth: .infinity)
+        )
+        .onTapGesture {
+            showingFibonacciView = true
         }
     }
     

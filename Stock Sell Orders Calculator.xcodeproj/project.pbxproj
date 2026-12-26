@@ -23,6 +23,8 @@
 		44C072CA2CAADDE900DF16F2 /* PurchaseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44C072C92CAADDE900DF16F2 /* PurchaseView.swift */; };
 		44C072CD2CAF31E300DF16F2 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 44C072CC2CAF31E300DF16F2 /* StoreKit.framework */; };
 		44C072CF2CAF41DF00DF16F2 /* Configuration.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 44C072CE2CAF41DF00DF16F2 /* Configuration.storekit */; };
+		44C072D12CB0000000DF16F2 /* FibonacciLevels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44C072D02CB0000000DF16F2 /* FibonacciLevels.swift */; };
+		44C072D32CB0000000DF16F2 /* FibonacciView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44C072D22CB0000000DF16F2 /* FibonacciView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -63,6 +65,8 @@
 		44C072C92CAADDE900DF16F2 /* PurchaseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseView.swift; sourceTree = "<group>"; };
 		44C072CC2CAF31E300DF16F2 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		44C072CE2CAF41DF00DF16F2 /* Configuration.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Configuration.storekit; sourceTree = "<group>"; };
+		44C072D02CB0000000DF16F2 /* FibonacciLevels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FibonacciLevels.swift; sourceTree = "<group>"; };
+		44C072D22CB0000000DF16F2 /* FibonacciView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FibonacciView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -125,6 +129,8 @@
 				44C072C32CA8B03900DF16F2 /* StrategySettings.swift */,
 				44C072BF2CA8A6EA00DF16F2 /* Stock.swift */,
 				44C072BD2CA8A10300DF16F2 /* StockEditView.swift */,
+				44C072D22CB0000000DF16F2 /* FibonacciView.swift */,
+				44C072D02CB0000000DF16F2 /* FibonacciLevels.swift */,
 				44C072942CA81BC700DF16F2 /* Assets.xcassets */,
 				44C072962CA81BC700DF16F2 /* Stock_Sell_Orders_Calculator.entitlements */,
 				44C072972CA81BC700DF16F2 /* Preview Content */,
@@ -305,6 +311,8 @@
 				44C072C42CA8B03900DF16F2 /* StrategySettings.swift in Sources */,
 				44C072C02CA8A6EA00DF16F2 /* Stock.swift in Sources */,
 				44C072BE2CA8A10300DF16F2 /* StockEditView.swift in Sources */,
+				44C072D32CB0000000DF16F2 /* FibonacciView.swift in Sources */,
+				44C072D12CB0000000DF16F2 /* FibonacciLevels.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
