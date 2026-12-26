@@ -46,6 +46,18 @@ enum LaunchAge {
         set { state.withLock { $0 = newValue } }
     }
     private static var started = false
+    private static var retryAvailable = true
+
+    @available(iOS 26.2, *)
+    private static func isTemporary(_ error: Error) -> Bool {
+        if let urlError = error as? URLError {
+            return [.notConnectedToInternet, .timedOut, .networkConnectionLost,
+                    .cannotConnectToHost, .cannotFindHost, .dnsLookupFailed].contains(urlError.code)
+        }
+        guard let serviceError = error as? AgeRangeService.Error else { return false }
+        if #available(iOS 27.0, *), serviceError == .network { return true }
+        return serviceError == .notAvailable
+    }
 
     @available(iOS 26.2, *)
     static func start(_ request: DeclaredAgeRangeAction, _ completion: @MainActor () -> Void) async {
@@ -60,7 +72,9 @@ enum LaunchAge {
             }
             let response = try await request(ageGates: 13, 16, 18)
             if case .sharing(let range) = response {
-                if let lower = range.lowerBound, lower >= 18 {
+                if let lower = range.lowerBound, let upper = range.upperBound, upper < lower {
+                    status = .unknown
+                } else if let lower = range.lowerBound, lower >= 18 {
                     status = .adult
                 } else if let upper = range.upperBound, upper <= 13 {
                     status = .under13
@@ -69,7 +83,11 @@ enum LaunchAge {
                 }
             }
         } catch {
-            // Technical failure is not permission. Retry on a future launch.
+            // Allow one later activation to retry a technical failure. Never retry a refusal.
+            if retryAvailable && isTemporary(error) {
+                retryAvailable = false
+                started = false
+            }
             return
         }
         if permitsAdSetup { completion() }
